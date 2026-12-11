@@ -120,6 +120,20 @@ describe LogStash::Filters::CSV, :ecs_compatibility_support, :aggregate_failures
           end
         end
 
+        context "using an empty string to disable quoting" do
+          let(:doc) { 'big,bird,"sesame" street' }
+          let(:config) do
+            { "quote_char" => "" }
+          end
+
+          it "extract all the values" do
+            plugin.filter(event)
+            expect(event.get("column1")).to eq("big")
+            expect(event.get("column2")).to eq("bird")
+            expect(event.get("column3")).to eq('"sesame" street')
+          end
+        end
+
         context "using a null as read from config" do
           let(:doc) { 'big,bird,"sesame" street' }
           let(:config) do
