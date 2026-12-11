@@ -131,6 +131,9 @@ See <<plugins-{type}s-{plugin}-ecs_metadata>> for detailed information.
 
 Define the character used to quote CSV fields. If this is not specified
 the default is a double quote `"`.
+To disable quoting, so that `"` and any other character is treated as a plain
+character, set it to an empty string (`quote_char => ""`) or to the NUL
+character (`quote_char => "\x00"`).
 Optional.
 
 [id="plugins-{type}s-{plugin}-separator"]

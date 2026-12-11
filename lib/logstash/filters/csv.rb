@@ -37,7 +37,8 @@ class LogStash::Filters::CSV < LogStash::Filters::Base
   config :separator, :validate => :string, :default => ","
 
   # Define the character used to quote CSV fields. If this is not specified
-  # the default is a double quote `"`.
+  # the default is a double quote `"`. To disable quoting, set it to an empty
+  # string (`""`) or to `"\x00"`.
   # Optional.
   config :quote_char, :validate => :string, :default => '"'
 
@@ -125,7 +126,7 @@ class LogStash::Filters::CSV < LogStash::Filters::Base
     @target = "[#{@target}]" if @target && !@target.start_with?("[")
     
     # if the zero byte character is entered in the config, set the value
-    if (@quote_char == "\\x00")
+    if (@quote_char == "\\x00" || @quote_char.empty?)
       @quote_char = "\x00"
     end
     

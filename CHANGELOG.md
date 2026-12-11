@@ -1,3 +1,6 @@
+## 3.1.4
+  - Fix: an empty `quote_char` (`""`) now disables quoting instead of raising an `ArgumentError`, and the `quote_char` docs describe `""` and `"\x00"` [#98](https://github.com/logstash-plugins/logstash-filter-csv/pull/98)
+
 ## 3.1.3
   - Require `csv` `~> 3.3, >= 3.3.6`, which fixes the JRuby CSV.parse_line performance regression ([ruby/csv#361](https://github.com/ruby/csv/issues/361)). The `< 3.2.6` pin allowed `logstash-plugin update` to resolve csv 0.1.0, which breaks on Ruby 3 [#96](https://github.com/logstash-plugins/logstash-filter-csv/pull/96)
 
