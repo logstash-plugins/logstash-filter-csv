@@ -1,3 +1,6 @@
+## 3.1.4
+  - [DOC] Document the `_csvparsefailure` tag added to events that fail to parse [#97](https://github.com/logstash-plugins/logstash-filter-csv/pull/97)
+
 ## 3.1.3
   - Require `csv` `~> 3.3, >= 3.3.6`, which fixes the JRuby CSV.parse_line performance regression ([ruby/csv#361](https://github.com/ruby/csv/issues/361)). The `< 3.2.6` pin allowed `logstash-plugin update` to resolve csv 0.1.0, which breaks on Ruby 3 [#96](https://github.com/logstash-plugins/logstash-filter-csv/pull/96)
 
