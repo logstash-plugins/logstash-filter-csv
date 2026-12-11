@@ -24,6 +24,22 @@ The CSV filter takes an event field containing CSV data, parses it,
 and stores it as individual fields with optionally-specified field names.
 This filter can parse data with any separator, not just commas.
 
+[id="plugins-{type}s-{plugin}-failure_handling"]
+==== Parse failures
+
+If the filter can't parse the `source` field, for example because of malformed quoting, it adds the `_csvparsefailure` tag to the `tags` field of the event, logs a warning, and passes the event on instead of dropping it.
+The `_csvparsefailure` tag is not configurable.
+The filter doesn't apply the <<plugins-{type}s-{plugin}-common-options,common options>> that act on successfully matched events, such as `add_field` or `add_tag`, to a failed event.
+
+You can use the tag in a conditional to route or inspect failed events:
+
+[source,ruby]
+-----
+if "_csvparsefailure" in [tags] {
+  # handle the failed event, for example write it to a separate output
+}
+-----
+
 [id="plugins-{type}s-{plugin}-ecs_metadata"]
 ==== Event Metadata and the Elastic Common Schema (ECS)
 The plugin behaves the same regardless of ECS compatibility, except giving a warning when ECS is enabled and `target` isn't set.
